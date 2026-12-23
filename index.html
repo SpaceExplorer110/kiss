@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>lyrics.env — me.js + you.js</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- you.js loads FIRST: it provides the helpers used by me.js. -->
+  <script src="you.js" defer></script>
+  <script src="me.js" defer></script>
+</head>
+<body>
+  <audio id="trackAudio" src="TRACK 051.mp3" autoplay muted loop preload="auto"></audio>
+  <button id="muteButton" class="mute-button" type="button" aria-label="Geluid inschakelen" aria-pressed="true">
+    <span class="mute-icon" aria-hidden="true">🔇</span>
+    <span class="mute-text">Unmute</span>
+  </button>
+
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">♥</span><span>lyrics.env</span></div>
+      <div class="track-tag">TRACK 051 <span>·</span> KISS</div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">TWO FILES. TWO CURSORS.</p>
+      <h1>Made to work<br><em>together.</em></h1>
+      <p class="sub">Your original song-code stays in me.js. you.js quietly gives it everything it needs.</p>
+    </section>
+
+    <section class="stage" id="stage" aria-label="Visualisatie van twee bestanden die samenwerken">
+      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+      <div class="person person-me"><span class="dot"></span><b>me.js</b><small>cursor 01</small></div>
+      <div class="person person-you"><span class="dot"></span><b>you.js</b><small>cursor 02</small></div>
+      <div class="heart-core" id="heartCore">♥</div>
+      <div class="merge-label" id="mergeLabel">TWO FILES · SHARED RUNTIME</div>
+    </section>
+
+    <section class="workspace">
+      <div class="editor-head">
+        <div class="tabs">
+          <span class="tab active">me.js</span>
+          <span class="tab support">you.js</span>
+        </div>
+        <span class="language">JAVASCRIPT</span>
+      </div>
+      <div class="file-note">
+        <span class="file-symbol">♥</span>
+        <div><b>me.js</b><p>Your transcribed code, kept separate from the helper code.</p></div>
+      </div>
+      <div class="file-note secondary-note">
+        <span class="file-symbol cyan-symbol">⌘</span>
+        <div><b>you.js</b><p>Loads first and supplies the objects, methods and browser output.</p></div>
+      </div>
+      <div class="run-row">
+        <button id="runButton" class="run-button" type="button"><span>▶</span> Run the song-code</button>
+        <span class="hint">Runs locally in your browser</span>
+      </div>
+    </section>
+
+    <section class="console">
+      <div class="console-title"><span class="live-dot"></span> OUTPUT <span class="console-status" id="consoleStatus">READY</span></div>
+      <div class="console-lines" id="consoleOutput" aria-live="polite">
+        <p class="dim">&gt; you.js loaded first.</p>
+        <p class="dim">&gt; me.js is ready. Press the button to run the functions.</p>
+      </div>
+    </section>
+
+    <footer><span>me.js + you.js</span><span id="footerStatus">0 conflicts · two files, one idea</span></footer>
+  </main>
+</body>
+</html>
