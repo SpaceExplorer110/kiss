@@ -1,5 +1,8 @@
 # LYRICS.ENV — ME.JS + YOU.JS = US.JS
 
+Made with ChatGPT, because I don't have programming skills. I just wanted to make me.js a working code. 
+me.js comes straight from the Instagram reel: https://www.instagram.com/reel/DhS5MYdhMsQ/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==
+
 ## Getting started
 
 Open `index.html` in a modern browser. No JavaScript installation is required.
