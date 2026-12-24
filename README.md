@@ -1,5 +1,10 @@
 # LYRICS.ENV — ME.JS + YOU.JS = US.JS
 
+Made with ChatGPT and Github copilot.
+I saw a video on Instagram from lyrics.env, who makes song lyrics as javascript code.\
+I wanted to turn it into working code, but I don't have programming skills.
+https://www.instagram.com/p/DhS5MYdhMsQ/
+
 ## Getting started
 
 Open `index.html` in a modern browser. No JavaScript installation is required.
