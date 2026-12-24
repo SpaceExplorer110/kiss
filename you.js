@@ -73,6 +73,77 @@
   // Scripts are deferred, so the document and button already exist here.
   // Attach directly instead of waiting for DOMContentLoaded (which can make
   // the button handler miss its event in some preview environments).
+  const consolePanel = document.querySelector("#consolePanel");
+  const codePanel = document.querySelector("#codePanel");
+  const showConsole = document.querySelector("#showConsole");
+  const showCode = document.querySelector("#showCode");
+  const meCode = document.querySelector("#meCode");
+
+  function setOutputView(view) {
+    const showingCode = view === "code";
+    if (consolePanel) consolePanel.hidden = showingCode;
+    if (codePanel) codePanel.hidden = !showingCode;
+    if (showConsole) {
+      showConsole.classList.toggle("active", !showingCode);
+      showConsole.setAttribute("aria-selected", String(!showingCode));
+    }
+    if (showCode) {
+      showCode.classList.toggle("active", showingCode);
+      showCode.setAttribute("aria-selected", String(showingCode));
+    }
+  }
+
+  function escapeHtml(value) {
+    return value
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+  }
+
+  function highlightJavaScript(source) {
+    const tokenPattern = /(\/\/.*$|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b(?:break|case|catch|continue|default|else|for|function|if|in|let|new|of|return|while|const|var|true|false|null|undefined)\b|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*\b|[{}()[\].,;:+\-*/%=<>!?&|])/gm;
+    const keywords = new Set(["break", "case", "catch", "continue", "default", "else", "for", "function", "if", "in", "let", "new", "of", "return", "while", "const", "var"]);
+    const literals = new Set(["true", "false", "null", "undefined"]);
+
+    return source.replace(tokenPattern, (token, _capture, offset) => {
+      const escaped = escapeHtml(token);
+      if (token.startsWith("//") || token.startsWith("/*")) return `<span class="token-comment">${escaped}</span>`;
+      if (/^["'`]/.test(token)) return `<span class="token-string">${escaped}</span>`;
+      if (keywords.has(token)) return `<span class="token-keyword">${escaped}</span>`;
+      if (literals.has(token) || /^\d/.test(token)) return `<span class="token-literal">${escaped}</span>`;
+      if (/^[A-Za-z_$]/.test(token)) {
+        const following = source.slice(offset + token.length);
+        const isCall = /^\s*\(/.test(following);
+        return `<span class="${isCall ? "token-function" : "token-variable"}">${escaped}</span>`;
+      }
+      return `<span class="token-punctuation">${escaped}</span>`;
+    });
+  }
+
+  function renderMeSource(source) {
+    if (!meCode) return;
+    meCode.innerHTML = highlightJavaScript(source);
+  }
+
+  async function loadMeSource() {
+    if (!meCode) return;
+    try {
+      const response = await fetch("me.js");
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      renderMeSource(await response.text());
+    } catch {
+      const fallback = document.querySelector("#meSourceFallback");
+      const source = fallback?.content
+        ? fallback.content.textContent.trim()
+        : "Could not load me.js.";
+      renderMeSource(source);
+    }
+  }
+
+  if (showConsole) showConsole.addEventListener("click", () => setOutputView("console"));
+  if (showCode) showCode.addEventListener("click", () => setOutputView("code"));
+  loadMeSource();
+
   const button = document.querySelector("#runButton");
   if (button) {
     button.addEventListener("click", () => {

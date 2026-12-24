@@ -43,7 +43,7 @@ function giveItAll() {
 
 tonight();
 andTonight();
-function forever() {
+function* forever() {
     while (true) {
         i.love(you);
         you.love(me);

@@ -60,15 +60,80 @@
       </div>
     </section>
 
-    <section class="console">
-      <div class="console-title"><span class="live-dot"></span> OUTPUT <span class="console-status" id="consoleStatus">READY</span></div>
-      <div class="console-lines" id="consoleOutput" aria-live="polite">
-        <p class="dim">&gt; you.js loaded first.</p>
-        <p class="dim">&gt; me.js is ready. Press the button to run the functions.</p>
-      </div>
-    </section>
+    <div class="output-switch" role="tablist" aria-label="Outputweergave">
+      <button id="showConsole" class="view-button active" type="button" role="tab" aria-selected="true" aria-controls="consolePanel">Show console</button>
+      <button id="showCode" class="view-button" type="button" role="tab" aria-selected="false" aria-controls="codePanel">Show code</button>
+    </div>
+
+    <div class="output-panels">
+      <section class="console" id="consolePanel" role="tabpanel">
+        <div class="console-title"><span class="live-dot"></span> OUTPUT <span class="console-status" id="consoleStatus">READY</span></div>
+        <div class="console-lines" id="consoleOutput" aria-live="polite">
+          <p class="dim">&gt; you.js loaded first.</p>
+          <p class="dim">&gt; me.js is ready. Press the button to run the functions.</p>
+        </div>
+      </section>
+
+      <section class="code-view" id="codePanel" role="tabpanel" hidden>
+        <div class="console-title"><span class="live-dot"></span> me.js <span class="console-status">SOURCE</span></div>
+        <pre><code id="meCode"></code></pre>
+      </section>
+    </div>
 
     <footer><span>me.js + you.js</span><span id="footerStatus">0 conflicts · two files, one idea</span></footer>
   </main>
+
+  <template id="meSourceFallback">track("KISS",
+    "I Was Made For",
+    "Lovin' You");
+
+function tonight() {
+    i.wannaSeeIt()
+        .in(your.eyes);
+    i.feel(the.magic);
+    something
+        .drives(me)
+        .wild();
+}
+
+function andTonight() {
+    we.makeItAll()
+        .comeTrue();
+
+    you.wereMadeFor(me);
+    i.wasMadeFor(you);
+}
+
+function chorus() {
+    i.wasMadeFor(
+        loving(you),
+        baby);
+    you.wereMadeFor(
+        loving(me));
+}
+
+function enough() {
+    i.cantGetEnough(
+        of(you), baby);
+    return can(you)
+        .getEnoughOf(me);
+}
+
+function giveItAll() {
+    i.cantGiveItAll()
+        .to(you, baby);
+    return can(you)
+        .giveItAllTo(me);
+}
+
+tonight();
+andTonight();
+function* forever() {
+    while (true) {
+        i.love(you);
+        you.love(me);
+    }
+}
+</template>
 </body>
 </html>

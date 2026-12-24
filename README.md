@@ -1,8 +1,5 @@
 # LYRICS.ENV — ME.JS + YOU.JS = US.JS
 
-Made with ChatGPT, because I don't have programming skills. I just wanted to make me.js a working code. 
-me.js comes straight from the Instagram reel: https://www.instagram.com/reel/DhS5MYdhMsQ/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==
-
 ## Getting started
 
 Open `index.html` in a modern browser. No JavaScript installation is required.
@@ -22,4 +19,8 @@ Click **"Run the song-code"** to execute the following functions:
 - `enough()`
 - `giveItAll()`
 
-> **Note:** `forever()` is intentionally not called because it contains `while(true)`, which would create an infinite loop.
+`forever()` is not started automatically because it is intentionally an endless loop.
+
+The page has a **Show console / Show code** switch. **Show code** hides the console and shows `me.js` in a source panel.
+
+`forever()` is kept in `me.js` for the source/code view, but it is not exposed or started by the page controls.
